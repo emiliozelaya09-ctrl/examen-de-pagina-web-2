@@ -1,0 +1,181 @@
+/* Estilos para la página home: navbar responsivo y ajustes del encabezado */
+
+*{ box-sizing: border-box; }
+
+html{ background:#dde5ed9b; }
+body{ margin:0; font-family: Arial, Helvetica, sans-serif; background:#dde5ed9b !important; color:#111; }
+
+/* Header / Navbar */
+.site-header{
+  width:100%;
+  background:goldenrod; /* blanco para contraste */
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+.navbar{
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand{
+  color: #111;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: 0.2px;
+}
+
+/* Enlaces de navegación */
+.nav-links{
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.nav-links li{ margin: 0; }
+.nav-links a{
+  color: #111;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: background .15s ease, color .15s ease;
+}
+.nav-links a:hover,
+.nav-links a:focus{
+  background: rgba(0,0,0,0.05);
+  outline: none;
+}
+
+/* Botón hamburguesa (oculto en escritorio) */
+.nav-toggle{
+  display: none;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 8px;
+}
+.nav-toggle:focus{ outline: 2px solid rgba(0,0,0,0.12); border-radius:4px; }
+.hamburger{
+  width: 22px;
+  height: 2px;
+  background: #111;
+  display: block;
+  position: relative;
+}
+.hamburger::before,
+.hamburger::after{
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #111;
+}
+.hamburger::before{ top: -7px; }
+.hamburger::after{ top: 7px; }
+
+/* Estilos para el contenido principal */
+main{ max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+.head{ text-align: center; font-size: 48px; color: #111; margin: 0; }
+
+/* Responsive: en pantallas pequeñas convertir menú en drawer */
+@media (max-width: 800px){
+  .nav-toggle{ display: block; }
+  .nav-links{
+    position: absolute;
+    top: 60px;
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    flex-direction: column;
+    gap: 0;
+    display: none; /* se muestra cuando se agrega la clase .open */
+    padding: 12px 20px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  }
+  .nav-links.open{ display: flex; }
+  .nav-links li{ margin: 6px 0; }
+  .nav-links a{ display:block; padding:10px 12px; }
+}
+
+/* Pequeños ajustes visuales */
+.brand img{ height:28px; vertical-align:middle; }
+
+/* Para accesibilidad: foco en enlaces */
+.nav-links a:focus{ outline: 2px solid rgba(17,17,17,0.1); }
+
+/* ---------------------- */
+/* Hero / banner principal */
+/* ---------------------- */
+.hero{
+  max-width: 1100px;
+  margin: 28px auto;
+  padding: 40px 20px;
+  border-radius: 6px;
+  /* fallback gradient; replace background-image url('hero.jpg') with an actual image if available */
+  background: linear-gradient(120deg, #9b8be6 0%, #eec9e6 100%);
+  position: relative;
+  color: #fff;
+}
+.hero-inner{
+  max-width: 980px;
+  margin: 0 auto;
+  background: rgba(0,0,0,0.25);
+  padding: 36px 28px;
+  border-radius: 6px;
+}
+.hero-title{ font-size: 40px; margin: 0 0 10px; font-weight:800; }
+.hero-sub{ margin:0 0 18px; opacity:0.95; }
+.btn{
+  display: inline-block;
+  background: transparent;
+  color: #fff;
+  padding: 10px 18px;
+  border: 2px solid rgba(255,255,255,0.85);
+  border-radius: 28px;
+  text-decoration: none;
+  font-weight:700;
+}
+.btn:focus{ outline: 3px solid rgba(255,255,255,0.14); }
+
+/* ---------------------- */
+/* Sección de beneficios */
+/* ---------------------- */
+.features{
+  max-width: 1100px;
+  margin: 22px auto 60px;
+  padding: 0 20px;
+  display: flex;
+  gap: 18px;
+  justify-content: space-between;
+  align-items: stretch;
+}
+.feature{
+  flex: 1 1 0;
+  text-align: center;
+  padding: 18px 12px;
+}
+.feature .icon{
+  font-size: 34px;
+  margin-bottom: 8px;
+  color: #444;
+}
+.feature h3{ margin: 6px 0 0; font-size: 16px; color:#333; }
+
+/* Responsive tweaks */
+@media (max-width: 900px){
+  .hero-title{ font-size: 30px; }
+  .features{ flex-direction: column; gap: 12px; }
+  .feature{ padding: 14px; }
+}
+
+

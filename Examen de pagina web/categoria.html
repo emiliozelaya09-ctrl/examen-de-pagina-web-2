@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categorías</title>
+    <link rel="stylesheet" href="Busqueda.css"> <!-- Enlace a tu CSS -->
+</head>
+<body>
+    <!-- Barra de navegación superior -->
+    <header>
+        <nav class="top-nav">
+            <ul>
+                <li><a href="home.html">Inicio</a></li>
+                
+                <li><a href="categorias.html">Categorías</a></li>
+                <li><a href="nosotros.html">Sobre Nosotros</a></li>
+               
+                <li><a href="politica.html">Política y Condiciones</a></li>
+            </ul>
+            <form class="search-bar">
+                <input type="text" placeholder="Buscar productos...">
+                <button type="submit">🔍</button>
+            </form>
+        </nav>
+    </header>
+    <div class="page">
+        <!-- Barra lateral removida: solo queda la navegación superior -->
+
+        <!-- Sección principal de categorías -->
+        <main>
+            <section class="category-section">
+                <!-- Fila de categorías: Hombres -->
+                <div class="category-row">
+                    <div class="left-col">
+                        <div class="hero-card" data-category="hombres" role="button" tabindex="0" style="background:#b86b9e">
+                            <img src="https://i.pinimg.com/474x/21/6e/ea/216eeaa06e3c79e429e82b0f84307a7d.jpg" alt="Hombres">
+                            <div class="label">Ver todos los productos para<br><strong>Hombres</strong></div>
+                        </div>
+                    </div>
+
+                    <div class="right-col">
+                        <div class="category-grid">
+                            <a href="#search" data-category="pantalones"><img src="https://m.media-amazon.com/images/I/717H1QOqLeL._AC_UY1000_.jpg" alt="Pantalones para hombre"><span>Pantalones para hombre</span></a>
+                            <a href="#search" data-category="camisetas"><img src="https://down-mx.img.susercontent.com/file/81cffec198a603b8c1b47f12d500c184" alt="Camisas para hombre"><span>Camisas para hombre</span></a>
+                            <a href="#search" data-category="all"><img src="https://www.topwear.com/cdn/shop/files/208AP7C6_1600x.png?v=1721399746" alt="Ropa interior para hombre"><span>Ropa interior</span></a>
+                            <a href="#search" data-category="all"><img src="https://shendyvendy.com/cdn/shop/files/MARRONI_d15749a9-fdc3-41bd-824c-6e1ca520c218.jpg?v=1740767759&width=1214" alt="Shores para hombre"><span>Shores</span></a>
+                            <a href="#search" data-category="accesorios"><img src="https://img.freepik.com/fotos-premium/accesorios-hombre-ponen-piso-madera_11304-11.jpg" alt="Accesorios para hombre"><span>Accesorios para hombres</span></a>
+                            <a href="#search" data-category="unisex"><img src="https://images.pexels.com/photos/428333/pexels-photo-428333.jpeg" alt="Unisex"><span>Unisex</span></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fila de categorías: Mujeres -->
+                <div class="category-row">
+                    <div class="left-col">
+                        <div class="hero-card" data-category="mujeres" role="button" tabindex="0" style="background:#c87ea0">
+                            <img src="https://m.media-amazon.com/images/I/712s4eW0oxS._AC_UF894,1000_QL80_.jpg" alt="Mujeres">
+                            <div class="label">Ver todos los productos para<br><strong>Mujeres</strong></div>
+                        </div>
+                    </div>
+
+                    <div class="right-col">
+                        <div class="category-grid">
+                            <a href="#search" data-category="pantalones"><img src="https://images.pexels.com/photos/428338/pexels-photo-428338.jpeg" alt="Pantalones para mujer"><span>Pantalones para mujer</span></a>
+                            <a href="#search" data-category="camisetas"><img src="https://images.pexels.com/photos/19090/pexels-photo.jpg" alt="Camisas para mujer"><span>Camisas para mujer</span></a>
+                            <a href="#search" data-category="accesorios"><img src="https://images.pexels.com/photos/164634/pexels-photo-164634.jpeg" alt="Bolsos para mujer"><span>Bolsos, manos libres</span></a>
+                            <a href="#search" data-category="all"><img src="https://images.pexels.com/photos/834897/pexels-photo-834897.jpeg" alt="Ropa deportiva para mujer"><span>Ropa deportiva para mujer</span></a>
+                            <a href="#search" data-category="accesorios"><img src="https://images.pexels.com/photos/298863/pexels-photo-298863.jpeg" alt="Accesorios para mujer"><span>Accesorios para mujer</span></a>
+                            <a href="#search" data-category="all"><img src="https://images.pexels.com/photos/428333/pexels-photo-428333.jpeg" alt="Shores para mujer"><span>Shores para mujer</span></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Segunda fila: tarjetas grandes -->
+                <div class="big-cards">
+                    <div class="big-card"><img src="https://images.pexels.com/photos/934070/pexels-photo-934070.jpeg" alt="Mochilas"><div class="title">Mochilas y Bolso</div></div>
+                    <div class="big-card"><img src="https://images.pexels.com/photos/19090/pexels-photo.jpg" alt="Calcetas"><div class="title">Calcetas y medias</div></div>
+                    <div class="big-card"><img src="https://images.pexels.com/photos/428338/pexels-photo-428338.jpeg" alt="Accesorios"><div class="title">Accesorios para mujer</div></div>
+                </div>
+
+                <!-- Formulario de búsqueda por categoría -->
+                <section id="search" class="search-section">
+                    <h2 style="margin:0 0 10px 0">Buscar prendas por categoría</h2>
+                    <form id="searchForm" class="search-form" action="#" onsubmit="return false;">
+                        <label for="categorySelect">Categoría:</label>
+                        <select id="categorySelect" name="category">
+                            <option value="all">Todas</option>
+                            <option value="camisetas">Camisetas</option>
+                            <option value="pantalones">Pantalones</option>
+                            <option value="chaquetas">Chaquetas</option>
+                            <option value="zapatos">Zapatos</option>
+                            <option value="accesorios">Accesorios</option>
+                        </select>
+                        <button id="searchBtn" class="btn" type="button">Buscar</button>
+                    </form>
+                    <div id="results" class="results"></div>
+                </section>
+            </section>
+        </main>
+    </div>
+
+    <script src="Busqueda.js"></script>
+</body>
+</html>
