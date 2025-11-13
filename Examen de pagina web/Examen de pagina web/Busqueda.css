@@ -1,0 +1,113 @@
+/* Reset y tipografías */
+*{box-sizing:border-box}
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  background: #f3ecfb; /* tono suave como en la referencia */
+  color: #222;
+}
+
+/* Cabecera superior (solo controles arriba) */
+.header, header{background:goldenrod;box-shadow:0 2px 0 rgba(0,0,0,0.04);position:sticky;top:0;z-index:20}
+.top-nav{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:18px 20px}
+.top-nav .logo{font-weight:800;font-size:30px;color:#000}
+.top-nav nav{flex:1;margin-left:30px}
+.top-nav ul{list-style:none;display:flex;gap:28px;padding:0;margin:0}
+.top-nav a{color:#111;text-decoration:none;font-weight:600}
+.top-nav a.active{color:#6a00ff}
+.search-bar{display:flex;align-items:center;gap:8px}
+.search-bar input{padding:10px 14px;border-radius:24px;border:1px solid #e6dff9;min-width:240px}
+.search-bar button{background:#fff;border:none;cursor:pointer}
+
+/* Layout principal: sidebar izquierdo + contenido */
+.page{display:flex;max-width:1200px;margin:20px auto;gap:24px;padding:0 12px}
+.sidebar{width:86px;background:#fff;border-radius:12px;padding:18px 8px;display:flex;flex-direction:column;align-items:center;gap:22px;box-shadow:0 6px 18px rgba(94,39,255,0.06)}
+.sidebar a{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:#6b6b6b;font-size:13px}
+.sidebar a .icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:#fff;color:#6a00ff}
+
+/* Contenido principal */
+main{flex:1}
+.category-section{display:flex;flex-direction:column;gap:28px;padding:6px 2px}
+
+/* Primera fila: columna izquierda con banners, columna derecha con círculos (grid) */
+.category-row{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start}
+.hero-card{background:#fff;border-radius:10px;overflow:hidden;position:relative;height:220px;display:flex;align-items:flex-end;padding:18px}
+.hero-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.9}
+.hero-card .label{position:relative;color:#fff;font-size:28px;font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,0.4)}
+
+/* hacer tarjetas clicables */
+.hero-card{cursor:pointer}
+
+.category-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:center}
+.category-grid a{display:flex;flex-direction:column;align-items:center;text-decoration:none}
+.category-grid img{width:100px;height:100px;border-radius:50%;object-fit:cover;border:6px solid #dfe0ff;background:#fff}
+.category-grid span{margin-top:8px;color:#6a00ff;font-weight:700;text-align:center}
+
+/* Segunda fila: tarjetas grandes (3 columnas) */
+.big-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.big-card{background:#fff;border-radius:10px;overflow:hidden;position:relative;height:260px;display:flex;align-items:flex-end;padding:18px}
+.big-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.big-card .title{position:relative;color:#fff;font-size:26px;font-weight:700;text-shadow:0 2px 6px rgba(0,0,0,0.45)}
+
+/* Search/results area */
+.search-section{background:transparent;padding:18px 0}
+.search-form{display:flex;gap:12px;align-items:center}
+.search-form select,.search-form button{padding:8px 12px;border-radius:8px;border:1px solid #e8e0ff}
+
+/* Productos renderizados */
+.results{margin-top:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.product{background:#fff;padding:12px;border-radius:8px;box-shadow:0 6px 12px rgba(0,0,0,0.04)}
+.product .meta{color:#666;font-size:13px}
+
+.product img{width:100%;height:160px;object-fit:cover;border-radius:6px;margin-bottom:8px}
+
+/* Efectos dinámicos: pequeñas animaciones al pasar el ratón o al recibir foco */
+.hero-card,
+.big-card,
+.category-grid img,
+.product img,
+.search-form button,
+.category-grid a{
+  transition: transform 160ms ease, box-shadow 160ms ease, opacity 160ms ease;
+  will-change: transform, opacity;
+}
+
+/* Reducir ligeramente al hover */
+.hero-card:hover,
+.big-card:hover,
+.category-grid a:hover img,
+.product img:hover,
+.search-form button:hover{
+  transform: scale(0.97);
+}
+
+/* Soporte para teclado: foco visible activa el mismo efecto */
+.hero-card:focus-visible,
+.big-card:focus-visible,
+.category-grid a:focus-visible,
+.product img:focus-visible,
+.search-form button:focus-visible{
+  transform: scale(0.97);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  outline: none;
+}
+
+/* Evitar que la imagen cambie de tamaño dentro del enlace por separado si el enlace ya escala
+   (aplicado sólo a la imagen para que el borde circular se vea bien). */
+.category-grid a:hover img{ /* ya definido, pero aseguramos suavidad */
+  border-color: #cfcfff;
+}
+
+/* Responsivo */
+@media (max-width:900px){
+  .page{padding:0 14px}
+  .category-row{grid-template-columns:1fr}
+  .category-grid{grid-template-columns:repeat(4,1fr)}
+  .big-cards{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:560px){
+  .sidebar{display:none}
+  .top-nav .search-bar input{min-width:140px}
+  .category-grid img{width:84px;height:84px}
+  .big-cards{grid-template-columns:1fr}
+}

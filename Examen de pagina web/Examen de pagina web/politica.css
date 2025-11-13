@@ -1,0 +1,19 @@
+/* Politica.css - estilos específicos para la página de políticas, siguiendo el estilo global */
+
+.policy-title{ text-align:center; margin:6px 0 10px; font-size:24px; }
+.lead{ color:#444; font-size:15px; margin-bottom:18px; }
+
+.policy-section{ margin-bottom:18px; }
+.policy-section h2{ font-size:18px; margin-bottom:8px; color:#111; }
+.policy-section p, .policy-section ul{ font-size:14px; line-height:1.6; color:#333; }
+.policy-section ul{ padding-left:20px; }
+.policy-section li{ margin-bottom:6px; }
+
+.policy-actions{ text-align:center; margin-top:20px; }
+.policy-actions .btn{ display:inline-block; padding:10px 18px; border-radius:6px; background:#111; color:#fff; text-decoration:none; }
+
+/* Ajustes responsivos coherentes con estilos globales */
+@media (max-width:420px){
+  .policy-title{ font-size:20px; }
+  .lead{ font-size:14px; }
+}
