@@ -2,13 +2,23 @@
 (function(){
   // Datos de ejemplo: en un proyecto real vendrían del servidor o localStorage
   const products = [
-    { id:1, name: 'Camiseta básica blanca', category: 'camisetas', price: '12.99', image: 'https://down-mx.img.susercontent.com/file/81cffec198a603b8c1b47f12d500c184', gender: 'unisex' },
-    { id:2, name: 'Pantalón vaquero', category: 'pantalones', price: '29.99', image: 'https://m.media-amazon.com/images/I/717H1QOqLeL._AC_UY1000_.jpg', gender: 'hombres' },
-    { id:3, name: 'Chaqueta de cuero', category: 'chaquetas', price: '79.99', image: 'https://images.pexels.com/photos/428340/pexels-photo-428340.jpeg', gender: 'unisex' },
-    { id:4, name: 'Zapatillas running', category: 'zapatos', price: '49.99', image: 'https://images.pexels.com/photos/428333/pexels-photo-428333.jpeg', gender: 'unisex' },
-    { id:5, name: 'Gorra negra', category: 'accesorios', price: '9.99', image: 'https://img.freepik.com/fotos-premium/accesorios-hombre-ponen-piso-madera_11304-11.jpg', gender: 'hombres' },
-    { id:6, name: 'Camiseta deportiva', category: 'camisetas', price: '15.99', image: 'https://images.pexels.com/photos/934070/pexels-photo-934070.jpeg', gender: 'mujeres' },
-    { id:7, name: 'Pantalón de tela', category: 'pantalones', price: '35.00', image: 'https://shendyvendy.com/cdn/shop/files/MARRONI_d15749a9-fdc3-41bd-824c-6e1ca520c218.jpg?v=1740767759&width=1214', gender: 'mujeres' }
+    { id:1, name: 'Camiseta básica blanca', category: 'camisetas', price: '12.99', image: 'https://img01.ztat.net/article/spp-media-p1/0fc56b9056fd4db9875b43c102320391/cc97532f7e564d18bfe19cb013dccb9e.jpg?imwidth=1800', gender: 'unisex' },
+    { id:2, name: 'Pantalón vaquero', category: 'pantalones', price: '29.99', image: 'https://img.bestdealplus.com/ae04/kf/He3f25287b84a4d1f810018334e8fdeefI.jpg', gender: 'hombres' },
+  { id:3, name: 'Chaqueta de cuero', category: 'chaquetas', price: '79.99', image: 'https://gw.alicdn.com/imgextra/O1CN01l5B2CZ1G6TdVQhFw6_!!6000000000573-0-yinhe.jpg_540x540.jpg', gender: 'unisex' },
+    { id:4, name: 'Zapatillas running', category: 'zapatos', price: '49.99', image: 'https://static.nike.com/a/images/t_web_pw_592_v2/f_auto/6c9bee45-9b41-4b38-997a-1c056e2797db/NIKE+VOMERO+PREMIUM.png', gender: 'unisex' },
+    { id:5, name: 'Gorra negra', category: 'accesorios', price: '9.99', image: 'https://i.pinimg.com/1200x/78/9e/b3/789eb37cc52e2f116034c7b054dadff6.jpg', gender: 'hombres' },
+    { id:6, name: 'Camiseta deportiva', category: 'camisetas', price: '15.99', image: 'https://images-na.ssl-images-amazon.com/images/I/71nykOlQFxL._AC_UL375_SR375,375_.jpg', gender: 'mujeres' },
+    { id:7, name: 'Pantalón de tela', category: 'pantalones', price: '35.00', image: 'https://www.bolf.es/hpeciai/406e3b823f33d521406d1ca96638b6ca/spa_pl_Pantalon-de-tela-para-mujer-gris-Bolf-8274-94791_3.jpg', gender: 'mujeres' },
+
+    // Nuevos productos añadidos
+  { id:8, name: 'Camisa casual de cuadros', category: 'camisetas', price: '18.50', image: 'https://m.media-amazon.com/images/I/71GyszgygrL._AC_UY1000_.jpg', gender: 'hombres' },
+  { id:9, name: 'Camiseta básica negra', category: 'camisetas', price: '10.99', image: 'https://www.shutterstock.com/image-illustration/simple-black-tshirt-displayed-front-600nw-2555793723.jpg', gender: 'unisex' },
+  { id:10, name: 'Camiseta estampada mujer', category: 'camisetas', price: '16.00', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShmx8FDUoG6PwqKyTD63detmnrN57mhNBcQXuuBbMA3StlpxEpA2fK8y0Z4ImlEtV3GOk&usqp=CAU', gender: 'mujeres' },
+  { id:11, name: 'Pantalón chino', category: 'pantalones', price: '39.99', image: 'https://i.pinimg.com/736x/ca/0c/93/ca0c936292d12ecd4eac8d856c6a51b3.jpg', gender: 'hombres' },
+  { id:12, name: 'Pantalón corto veraniego', category: 'pantalones', price: '22.00', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnJ3ph3ULVQuyQqC9zfIPjmwBXk2k5qhVTnw&s', gender: 'mujeres' },
+  { id:13, name: 'Bolso bandolera', category: 'accesorios', price: '24.99', image: 'https://static.e-stradivarius.net/assets/public/02a5/6451/8283481b8bb3/cb635da13e5e/00555611440-a3/00555611440-a3.jpg?ts=1729504212997&w=1082&f=auto', gender: 'mujeres' },
+  { id:14, name: 'Cinturón de cuero', category: 'accesorios', price: '14.99', image: 'https://i.ebayimg.com/images/g/pv0AAOSwxZhnKApG/s-l1200.png', gender: 'hombres' },
+    { id:15, name: 'Zapatillas casual unisex', category: 'zapatos', price: '44.99', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlxW0zihqH9wSmjfVIn3YS9S4nLYu7oyqC2g&s', gender: 'unisex' }
   ];
   // gender filter state: null = no gender filter, 'hombres' or 'mujeres' to restrict
   let activeGender = null;
@@ -27,7 +37,7 @@
 
     const html = items.map(p => `
       <div class="product">
-        ${p.image ? `<img src="${p.image}" alt="${p.name}">` : ''}
+        ${p.image ? `<img src="${p.image}" alt="${p.name}" loading="lazy">` : ''}
         <h3>${p.name}</h3>
         <p class="meta">Categoría: ${p.category} — Precio: $${p.price}</p>
       </div>
@@ -123,40 +133,3 @@
   })();
 })();
 
-// Código existente de Busqueda.js (mantén lo que ya tienes para la búsqueda)
-
-// --- NUEVO: Funcionalidad para redirigir al tocar imágenes a carrito.html ---
-document.addEventListener('DOMContentLoaded', function() {
-    // Mapeo de productos: Asocia cada imagen con un ID de producto (basado en carrito.js)
-    const productMap = {
-        'https://m.media-amazon.com/images/I/717H1QOqLeL._AC_UY1000_.jpg': 2,  // Pantalones para hombre -> ID 2 (Pantalón Jeans)
-        'https://down-mx.img.susercontent.com/file/81cffec198a603b8c1b47f12d500c184': 1,  // Camisas para hombre -> ID 1 (Camiseta Básica)
-        'https://www.topwear.com/cdn/shop/files/208AP7C6_1600x.png?v=1721399746': 3,  // Ropa interior -> ID 3 (Chaqueta Deportiva)
-        'https://shendyvendy.com/cdn/shop/files/MARRONI_d15749a9-fdc3-41bd-824c-6e1ca520c218.jpg?v=1740767759&width=1214': 4,  // Shores -> ID 4 (Zapatillas Urbanas)
-        'https://img.freepik.com/fotos-premium/accesorios-hombre-ponen-piso-madera_11304-11.jpg': 5,  // Accesorios para hombres -> ID 5 (Gafas de Sol)
-        'https://images.pexels.com/photos/428333/pexels-photo-428333.jpeg': 6,  // Unisex -> ID 6 (Bolso de Mano, o expande si necesitas más)
-        'https://images.pexels.com/photos/428338/pexels-photo-428338.jpeg': 2,  // Pantalones para mujer -> ID 2
-        'https://images.pexels.com/photos/19090/pexels-photo.jpg': 1,  // Camisas para mujer -> ID 1
-        'https://images.pexels.com/photos/164634/pexels-photo-164634.jpeg': 5,  // Bolsos -> ID 5
-        'https://images.pexels.com/photos/834897/pexels-photo-834897.jpeg': 3,  // Ropa deportiva -> ID 3
-        'https://images.pexels.com/photos/298863/pexels-photo-298863.jpeg': 5,  // Accesorios para mujer -> ID 5
-        'https://images.pexels.com/photos/934070/pexels-photo-934070.jpeg': 5,  // Mochilas -> ID 5
-        'https://images.pexels.com/photos/428333/pexels-photo-428333.jpeg': 4  // Shores para mujer -> ID 4
-        // Agrega más si tienes productos adicionales
-    };
-
-    // Agrega event listeners a todas las imágenes dentro de enlaces
-    const images = document.querySelectorAll('.category-grid a img, .big-cards .big-card img');
-    images.forEach(img => {
-        img.addEventListener('click', function(event) {
-            event.preventDefault();  // Evita que se active el enlace original
-            const src = img.src;
-            const productId = productMap[src];
-            if (productId) {
-                window.location.href = `carrito.html?add=${productId}`;  // Redirige a carrito con el ID
-            } else {
-                console.warn('Producto no encontrado para la imagen:', src);
-            }
-        });
-    });
-});
