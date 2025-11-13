@@ -1,0 +1,79 @@
+/* Estilos adicionales para personalización */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f9fafb;
+}
+
+.product-card {
+    transition: all 0.3s ease-in-out;
+}
+
+.product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+}
+
+/* Estilos para las imágenes de productos */
+.product-image {
+    width: 100%;
+    height: 200px; /* Altura fija para consistencia */
+    object-fit: cover; /* Ajusta la imagen sin distorsión */
+    border-radius: 8px; /* Bordes redondeados */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer; /* Indica que es clickeable */
+}
+
+.product-image:hover {
+    transform: scale(1.05); /* Efecto zoom al hover */
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2); /* Sombra para destacar */
+}
+
+.qty-btn {
+    width: 30px;
+    height: 30px;
+    font-weight: bold;
+    background-color: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.qty-btn:hover {
+    background-color: #cbd5e1;
+}
+
+/* Estilos para el formulario de checkout */
+#checkout-form input, #checkout-form select, #checkout-form textarea {
+    border-radius: 6px;
+    border: 1px solid #d1d5db;
+    padding: 8px 12px;
+    font-size: 14px;
+}
+
+#checkout-form input:focus, #checkout-form select:focus, #checkout-form textarea:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+/* Responsividad adicional */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 12px 16px;
+    }
+    .brand {
+        font-size: 16px;
+    }
+    .product-image {
+        height: 150px; /* Altura menor en móviles */
+    }
+    .grid {
+        gap: 1rem; /* Espacio menor en móviles */
+    }
+}
+
+@media (max-width: 480px) {
+    .product-image {
+        height: 120px; /* Aún menor en pantallas pequeñas */
+    }
+}

@@ -2,8 +2,8 @@
 
 *{ box-sizing: border-box; }
 
-html{ background:#dde5ed9b; }
-body{ margin:0; font-family: Arial, Helvetica, sans-serif; background:#dde5ed9b !important; color:#111; }
+html{ background:#0b40759b; }
+body{ margin: 00px; font-family: Arial, Helvetica, sans-serif; background:#0023479b !important; color:#111; }
 
 /* Header / Navbar */
 .site-header{
@@ -108,31 +108,70 @@ main{ max-width: 1100px; margin: 30px auto; padding: 0 20px; }
 }
 
 /* Pequeños ajustes visuales */
-.brand img{ height:28px; vertical-align:middle; margin-right:8px; }
+.brand img{ height:5px; vertical-align:middle; margin-right:8px; }
 
 /* Para accesibilidad: foco en enlaces */
 .nav-links a:focus{ outline: 2px solid rgba(17,17,17,0.1); }
 
 /* ---------------------- */
-/* Hero / banner principal */
+/* Hero / banner principal - MODIFICADO PARA CARRUSEL */
 /* ---------------------- */
 .hero{
   max-width: 1100px;
-  margin: 28px auto;
-  padding: 40px 20px;
-  border-radius: 6px;
-  /* fallback gradient; replace background-image url('hero.jpg') with an actual image if available */
-  background: linear-gradient(120deg, #9b8be6 0%, #eec9e6 100%);
+  margin: 100px auto;
+  padding: 10000000; /* Eliminado padding para que el carrusel ocupe todo el espacio */
+  border-radius: 3px;
   position: relative;
+  overflow: hidden; /* Oculta imágenes que se desbordan */
+  height: 800px; /* Altura fija para el carrusel */
   color: #fff;
 }
+
+/* Contenedor del Carrusel */
+.carousel-container{
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+/* Ítem del Carrusel (el fondo de la imagen con hipervínculo) */
+.carousel-item{
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  opacity: 0; /* Oculto por defecto */
+  transition: opacity 1.5s ease-in-out; /* Transición para efecto fade */
+  display: block;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.carousel-item.active{
+  opacity: 1; /* Muestra el item activo */
+}
+
+/* Contenido fijo superpuesto (centrado sobre el carrusel) */
 .hero-inner{
   max-width: 980px;
   margin: 0 auto;
-  background: rgba(0,0,0,0.25);
+  background: rgba(0,0,0,0.35); /* Fondo semitransparente más oscuro para el contraste */
   padding: 36px 28px;
   border-radius: 6px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* Centrado absoluto */
+  text-align: center;
+  z-index: 10; /* Asegura que el texto esté encima de las imágenes */
+  width: 90%;
+  box-sizing: border-box;
 }
+
+/* Estilos de texto y botón del Hero */
 .hero-title{ font-size: 40px; margin: 0 0 10px; font-weight:800; }
 .hero-sub{ margin:0 0 18px; opacity:0.95; }
 .btn{
@@ -173,9 +212,8 @@ main{ max-width: 1100px; margin: 30px auto; padding: 0 20px; }
 
 /* Responsive tweaks */
 @media (max-width: 900px){
+  .hero{ height: 300px; } /* Ajuste de altura en móvil */
   .hero-title{ font-size: 30px; }
   .features{ flex-direction: column; gap: 12px; }
   .feature{ padding: 14px; }
 }
-
-

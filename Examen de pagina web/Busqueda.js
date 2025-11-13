@@ -123,3 +123,40 @@
   })();
 })();
 
+// Código existente de Busqueda.js (mantén lo que ya tienes para la búsqueda)
+
+// --- NUEVO: Funcionalidad para redirigir al tocar imágenes a carrito.html ---
+document.addEventListener('DOMContentLoaded', function() {
+    // Mapeo de productos: Asocia cada imagen con un ID de producto (basado en carrito.js)
+    const productMap = {
+        'https://m.media-amazon.com/images/I/717H1QOqLeL._AC_UY1000_.jpg': 2,  // Pantalones para hombre -> ID 2 (Pantalón Jeans)
+        'https://down-mx.img.susercontent.com/file/81cffec198a603b8c1b47f12d500c184': 1,  // Camisas para hombre -> ID 1 (Camiseta Básica)
+        'https://www.topwear.com/cdn/shop/files/208AP7C6_1600x.png?v=1721399746': 3,  // Ropa interior -> ID 3 (Chaqueta Deportiva)
+        'https://shendyvendy.com/cdn/shop/files/MARRONI_d15749a9-fdc3-41bd-824c-6e1ca520c218.jpg?v=1740767759&width=1214': 4,  // Shores -> ID 4 (Zapatillas Urbanas)
+        'https://img.freepik.com/fotos-premium/accesorios-hombre-ponen-piso-madera_11304-11.jpg': 5,  // Accesorios para hombres -> ID 5 (Gafas de Sol)
+        'https://images.pexels.com/photos/428333/pexels-photo-428333.jpeg': 6,  // Unisex -> ID 6 (Bolso de Mano, o expande si necesitas más)
+        'https://images.pexels.com/photos/428338/pexels-photo-428338.jpeg': 2,  // Pantalones para mujer -> ID 2
+        'https://images.pexels.com/photos/19090/pexels-photo.jpg': 1,  // Camisas para mujer -> ID 1
+        'https://images.pexels.com/photos/164634/pexels-photo-164634.jpeg': 5,  // Bolsos -> ID 5
+        'https://images.pexels.com/photos/834897/pexels-photo-834897.jpeg': 3,  // Ropa deportiva -> ID 3
+        'https://images.pexels.com/photos/298863/pexels-photo-298863.jpeg': 5,  // Accesorios para mujer -> ID 5
+        'https://images.pexels.com/photos/934070/pexels-photo-934070.jpeg': 5,  // Mochilas -> ID 5
+        'https://images.pexels.com/photos/428333/pexels-photo-428333.jpeg': 4  // Shores para mujer -> ID 4
+        // Agrega más si tienes productos adicionales
+    };
+
+    // Agrega event listeners a todas las imágenes dentro de enlaces
+    const images = document.querySelectorAll('.category-grid a img, .big-cards .big-card img');
+    images.forEach(img => {
+        img.addEventListener('click', function(event) {
+            event.preventDefault();  // Evita que se active el enlace original
+            const src = img.src;
+            const productId = productMap[src];
+            if (productId) {
+                window.location.href = `carrito.html?add=${productId}`;  // Redirige a carrito con el ID
+            } else {
+                console.warn('Producto no encontrado para la imagen:', src);
+            }
+        });
+    });
+});
